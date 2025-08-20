@@ -9,4 +9,5 @@
 
   profile.server = ./profile/server.nix;
   profile.modern = ./profile/modern.nix;
+  profile.newby = ./profile/newby.nix;
 }
