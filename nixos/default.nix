@@ -8,6 +8,7 @@
   runtime.virtual = ./runtime/virtual.nix;
 
   profile.cli = ./profile/cli.nix;
+  profile.german = ./profile/german.nix;
   profile.modern = ./profile/modern.nix;
   profile.newby = ./profile/newby.nix;
   profile.server = ./profile/server.nix;
