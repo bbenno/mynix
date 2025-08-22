@@ -1,6 +1,7 @@
 {
   features.auto-gc = ./features/auto-gc.nix;
   features.auto-optimise = ./features/auto-optimise.nix;
+  features.auto-upgrade = ./features/auto-upgrade.nix;
   features.autologin = ./features/autologin.nix;
   features.no-auth-ssh = ./features/no_auth_ssh.nix;
 
