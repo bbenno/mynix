@@ -1,4 +1,4 @@
-{ srvos, ... }:
+{ lib, srvos, ... }:
 {
   imports = [
     srvos.nixosModules.server
