@@ -1,5 +1,27 @@
-{ srvos, ... }: {
-  imports = [ srvos.nixosModules.server ];
+{ srvos, ... }:
+{
+  imports = [ srvos.nixosModules.server ./cli.nix ];
+
+  programs.htop.enable = true;
+  programs.mosh.enable = true;
+  programs.rust-motd = {
+    enable = true;
+    settings = {
+      banner = {
+        color = "light_red";
+        command = "${lib.getExe pkgs.hostname} | ${lib.getExe pkgs.figlet} -f slant";
+      };
+      service_status = {
+        SSH = "sshd";
+      };
+      uptime.prefix = "Up";
+      filesystems = {
+        root = "/";
+      };
+      memory.swap_pos = "below";
+      last_run = { };
+    };
+  };
 
   boot.tmp.useTmpfs = true;
 }

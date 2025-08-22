@@ -7,7 +7,8 @@
   runtime.hetzner = ./runtime/hetzner.nix;
   runtime.virtual = ./runtime/virtual.nix;
 
-  profile.server = ./profile/server.nix;
+  profile.cli = ./profile/cli.nix;
   profile.modern = ./profile/modern.nix;
   profile.newby = ./profile/newby.nix;
+  profile.server = ./profile/server.nix;
 }
