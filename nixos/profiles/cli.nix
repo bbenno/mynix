@@ -11,15 +11,15 @@
       enable = true;
       clock24 = true;
     };
-    neovim = {
-      enable = true;
-      defaultEditor = true;
+    #neovim = {
+    #  enable = true;
+    ##  defaultEditor = true;
 
-      withPython3 = false;
-      withRuby = false;
+    #  withPython3 = false;
+    #  withRuby = false;
 
-      vimAlias = true;
-      viAlias = true;
-    };
+    #  vimAlias = true;
+    #  viAlias = true;
+    #};
   };
 }
