@@ -1,3 +1,3 @@
 { srvos, ... }: {
-  imports = [ srvos.nixModules.server ];
+  imports = [ srvos.nixosModules.server ];
 }
