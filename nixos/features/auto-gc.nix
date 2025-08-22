@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 
 let
   cfg = config.mynix;
