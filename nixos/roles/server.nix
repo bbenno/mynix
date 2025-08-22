@@ -5,6 +5,7 @@
     ./cli.nix
     ../features/auto-gc.nix
     ../features/auto-optimise.nix
+    ../features/auto-upgrade.nix
   ];
 
   programs.htop.enable = true;
