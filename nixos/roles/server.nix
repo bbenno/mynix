@@ -1,6 +1,11 @@
 { srvos, ... }:
 {
-  imports = [ srvos.nixosModules.server ./cli.nix ];
+  imports = [
+    srvos.nixosModules.server
+    ./cli.nix
+    ../features/auto-gc.nix
+    ../features/auto-optimise.nix
+  ];
 
   programs.htop.enable = true;
   programs.mosh.enable = true;

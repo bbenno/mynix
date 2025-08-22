@@ -5,6 +5,7 @@
   features.no-auth-ssh = ./features/no_auth_ssh.nix;
 
   roles.router = ./roles/router.nix;
+  roles.server = ./roles/server.nix;
 
   runtime.hetzner = ./runtime/hetzner.nix;
   runtime.virtual = ./runtime/virtual.nix;
@@ -13,5 +14,4 @@
   profile.german = ./profile/german.nix;
   profile.modern = ./profile/modern.nix;
   profile.newby = ./profile/newby.nix;
-  profile.server = ./profile/server.nix;
 }
