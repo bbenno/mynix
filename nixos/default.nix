@@ -1,19 +1,19 @@
 {
-  features.audited = ./features/audited.nix;
-  features.auto-gc = ./features/auto-gc.nix;
-  features.auto-optimise = ./features/auto-optimise.nix;
-  features.auto-upgrade = ./features/auto-upgrade.nix;
-  features.autologin = ./features/autologin.nix;
-  features.no-auth-ssh = ./features/no_auth_ssh.nix;
+  feature.audited = ./features/audited.nix;
+  feature.auto-gc = ./features/auto-gc.nix;
+  feature.auto-optimise = ./features/auto-optimise.nix;
+  feature.auto-upgrade = ./features/auto-upgrade.nix;
+  feature.autologin = ./features/autologin.nix;
+  feature.no-auth-ssh = ./features/no_auth_ssh.nix;
 
-  roles.router = ./roles/router.nix;
-  roles.server = ./roles/server.nix;
+  role.router = ./roles/router.nix;
+  role.server = ./roles/server.nix;
 
-  runtime.hetzner = ./runtime/hetzner.nix;
-  runtime.virtual = ./runtime/virtual.nix;
+  runtime.hetzner = ./runtimes/hetzner.nix;
+  runtime.virtual = ./runtimes/virtual.nix;
 
-  profile.cli = ./profile/cli.nix;
-  profile.german = ./profile/german.nix;
-  profile.modern = ./profile/modern.nix;
-  profile.newby = ./profile/newby.nix;
+  profile.cli = ./profiles/cli.nix;
+  profile.german = ./profiles/german.nix;
+  profile.modern = ./profiles/modern.nix;
+  profile.newby = ./profiles/newby.nix;
 }
