@@ -6,7 +6,7 @@ in
 {
   options.mynix = {
     gc-retention = lib.mkOption {
-      type = lib.types.string;
+      type = lib.types.str;
       default = "14d";
     };
   };
