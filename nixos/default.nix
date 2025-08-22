@@ -1,4 +1,5 @@
 {
+  features.auto-gc = ./features/auto-gc.nix;
   features.autologin = ./features/autologin.nix;
   features.no-auth-ssh = ./features/no_auth_ssh.nix;
 
