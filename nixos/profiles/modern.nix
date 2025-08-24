@@ -3,5 +3,8 @@
   environment.ldso32 = null;
 
   boot.initrd.systemd.enable = lib.mkDefault true;
+
+  networking.nftables.enable = true;
+
   services.userborn.enable = lib.mkDefault true;
 }
