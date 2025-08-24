@@ -9,4 +9,7 @@
   networking.nftables.enable = true;
 
   services.userborn.enable = lib.mkDefault true;
+
+  # Upstream: "`true` if stateVersion is older than 23.11"
+  boot.swraid.enable = false;
 }
