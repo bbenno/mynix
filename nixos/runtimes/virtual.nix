@@ -3,6 +3,7 @@
   imports = [
     "${modulesPath}/profiles/qemu-guest.nix"
     #"${modulesPath}/profiles/minimal.nix"
+    ../features/autologin.nix
   ];
 
   #fileSystems."/" = {
