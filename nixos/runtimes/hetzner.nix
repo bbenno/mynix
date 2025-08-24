@@ -1,7 +1,10 @@
 # NixOS Configuration related to Hetzner Cloud vServers.
 { srvos, ... }:
 {
-  imports = [ srvos.nixosModules.hardware-hetzner-cloud ];
+  imports = [
+    srvos.nixosModules.hardware-hetzner-cloud
+    ./virtual.nix
+  ];
 
   networking.nameservers = [
     # Hetzner DNS IPv4
