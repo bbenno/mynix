@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ pkgs, lib, srvos, ... }:
 {
   imports = [
     # Upstream broken??
