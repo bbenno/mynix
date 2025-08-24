@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   environment.systemPackages = builtins.attrValues {
-    inherit (pkgs) lf ncdu;
+    inherit (pkgs) lf ncdu rsync;
   };
 
   programs = {
