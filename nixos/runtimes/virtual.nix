@@ -6,6 +6,8 @@
     ../features/autologin.nix
   ];
 
+  powerManagement.enable = false;
+
   #fileSystems."/" = {
   #  device = "/dev/disk/by-label/nixos";
   #  #autoResize = true;
