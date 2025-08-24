@@ -13,6 +13,10 @@
     ../features/auto-upgrade.nix
   ];
 
+  environment.systemPackages = [
+    pkgs.rsync
+  ];
+
   programs.htop.enable = true;
   programs.mosh.enable = true;
   programs.rust-motd = {
