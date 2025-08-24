@@ -1,5 +1,11 @@
 { lib, ... }:
 {
+  imports = [
+    # Upstream broken??
+    # srvos.nixosModules.mixins-mdns
+    srvos.nixosModules.mixins-nix-experimental
+  ];
+
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   environment.ldso32 = null;
