@@ -1,5 +1,7 @@
 { lib, ... }:
 {
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+
   environment.ldso32 = null;
 
   boot.initrd.systemd.enable = lib.mkDefault true;
