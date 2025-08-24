@@ -25,4 +25,17 @@
   #documentation.enable = true;
 
   #fonts.fontconfig.enable = lib.mkDefault false;
+
+  services.cloud-init.settings = {
+    cloud_init_logging = {
+      loggers = {
+        cloudinit.level = "WARNING";
+      };
+      handlers = {
+        stream.level = "WARNING";
+        logfile.level = "WARNING";
+      };
+    };
+  };
+
 }
