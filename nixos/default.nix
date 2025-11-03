@@ -11,6 +11,7 @@
 
   runtime.hetzner = ./runtimes/hetzner.nix;
   runtime.virtual = ./runtimes/virtual.nix;
+  runtime.proxmox-ct = ./runtimes/proxmox-ct.nix;
 
   profile.cli = ./profiles/cli.nix;
   profile.german = ./profiles/german.nix;

@@ -16,6 +16,7 @@ in
       enable = true;
       settings = {
         PermitEmptyPasswords = "yes";
+        PasswordAuthentication = true;
       }
       // lib.optionalAttrs (user == "root") {
         PermitRootLogin = lib.mkForce "yes";
