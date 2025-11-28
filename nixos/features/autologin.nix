@@ -13,5 +13,7 @@ in
 
   config = {
     services.getty.autologinUser = user;
+
+    services.displayManager.autoLogin.enable = true;
   };
 }
