@@ -28,6 +28,7 @@
       };
       service_status = {
         SSH = "sshd";
+        Accounts = "userborn";
         Firewall = if config.networking.nftables.enable then "nftables" else "firewall";
       };
       uptime.prefix = "Up";
