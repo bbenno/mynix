@@ -1,0 +1,16 @@
+discovery.relabel "metrics_integrations_integrations_nginx" {
+	targets = [{
+		__address__  = "localhost:9113",
+	}]
+
+	rule {
+		target_label = "instance"
+		replacement  = constants.hostname
+	}
+}
+
+prometheus.scrape "metrics_integrations_integrations_nginx" {
+  targets    = discovery.relabel.metrics_integrations_integrations_nginx.output
+  forward_to = [prometheus.remote_write.metrics_service.receiver]
+  job_name   = "integrations/nginx"
+}
