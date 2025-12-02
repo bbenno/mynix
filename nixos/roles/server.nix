@@ -12,12 +12,6 @@ let
   };
 in
 {
-  imports = [
-    ../profiles/cli.nix
-    ../features/auto-gc.nix
-    ../features/auto-optimise.nix
-  ];
-
   environment.systemPackages = [
     pkgs.rsync
   ];

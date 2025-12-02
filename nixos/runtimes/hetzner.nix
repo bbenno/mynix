@@ -1,10 +1,6 @@
 # NixOS Configuration related to Hetzner Cloud vServers.
 { ... }:
 {
-  imports = [
-    ./virtual.nix
-  ];
-
   networking.nameservers = [
     # Hetzner DNS IPv4
     "185.12.64.1"

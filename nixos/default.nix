@@ -2,7 +2,7 @@
 let
   inherit (inputs) srvos;
 in
-{
+rec {
   feature.audited = ./features/audited.nix;
   feature.auto-gc = ./features/auto-gc.nix;
   feature.auto-optimise = ./features/auto-optimise.nix;
@@ -16,6 +16,9 @@ in
   role.server = {
     imports = [
       srvos.nixosModules.server
+      profile.cli
+      feature.auto-gc
+      feature.auto-optimise
       ./roles/server.nix
     ];
   };
@@ -23,10 +26,16 @@ in
   runtime.hetzner = {
     imports = [
       srvos.nixosModules.hardware-hetzner-cloud
+      runtime.virtual
       ./runtimes/hetzner.nix
     ];
   };
-  runtime.virtual = ./runtimes/virtual.nix;
+  runtime.virtual = {
+    imports = [
+      feature.autologin
+      ./runtimes/virtual.nix
+    ];
+  };
   runtime.proxmox-ct = ./runtimes/proxmox-ct.nix;
   runtime.proxmox-vm = ./runtimes/proxmox-vm.nix;
 

@@ -3,10 +3,7 @@
   ...
 }:
 {
-  imports = [
-    (modulesPath + "/virtualisation/proxmox-lxc.nix")
-    #../features/no_auth_ssh.nix
-  ];
+  imports = [ (modulesPath + "/virtualisation/proxmox-lxc.nix") ];
 
   nix.settings = {
     sandbox = false;
