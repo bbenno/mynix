@@ -1,3 +1,7 @@
+{ inputs, ... }:
+let
+  inherit (inputs) srvos;
+in
 {
   feature.audited = ./features/audited.nix;
   feature.auto-gc = ./features/auto-gc.nix;
@@ -7,14 +11,31 @@
   feature.no-auth-ssh = ./features/no_auth_ssh.nix;
 
   role.router = ./roles/router.nix;
-  role.server = ./roles/server.nix;
+  role.server = {
+    imports = [
+      srvos.nixosModules.server
+      ./roles/server.nix
+    ];
+  };
 
-  runtime.hetzner = ./runtimes/hetzner.nix;
+  runtime.hetzner = {
+    imports = [
+      srvos.nixosModules.hardware-hetzner-cloud
+      ./runtimes/hetzner.nix
+    ];
+  };
   runtime.virtual = ./runtimes/virtual.nix;
   runtime.proxmox-ct = ./runtimes/proxmox-ct.nix;
 
   profile.cli = ./profiles/cli.nix;
   profile.german = ./profiles/german.nix;
-  profile.modern = ./profiles/modern.nix;
+  profile.modern = {
+    imports = [
+      # Upstream broken??
+      #srvos.nixosModules.mixins-mdns
+      srvos.nixosModules.mixins-nix-experimental
+      ./profiles/modern.nix
+    ];
+  };
   profile.newby = ./profiles/newby.nix;
 }

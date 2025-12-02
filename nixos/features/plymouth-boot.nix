@@ -1,18 +1,23 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  ...
+}:
 {
   boot = {
-    plymouth = let
-      theme = "colorful_loop";
-    in {
-      enable = true;
-      inherit theme;
-      themePackages = with pkgs; [
-        # By default we would install all themes
-        (adi1090x-plymouth-themes.override {
-          selected_themes = [ theme ];
-        })
-      ];
-    };
+    plymouth =
+      let
+        theme_name = "colorful_loop";
+      in
+      {
+        enable = true;
+        inherit theme_name;
+        themePackages = [
+          # By default we would install all themes
+          (pkgs.adi1090x-plymouth-themes.override {
+            selected_themes = [ theme_name ];
+          })
+        ];
+      };
 
     # Enable "Silent boot"
     consoleLogLevel = 3;

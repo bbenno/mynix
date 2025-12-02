@@ -1,21 +1,23 @@
-{ pkgs, lib, srvos, ... }:
 {
-  imports = [
-    # Upstream broken??
-    # srvos.nixosModules.mixins-mdns
-    srvos.nixosModules.mixins-nix-experimental
-  ];
-
+  config,
+  pkgs,
+  lib,
+  ...
+}:
+{
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   environment.ldso32 = null;
 
   boot.initrd.systemd.enable = lib.mkDefault true;
 
-  networking.nftables.enable = true;
+  # if you have Docker enabled you will not be able to use nftables without intervention.
+  # Docker uses iptables internally to setup NAT for containers.
+  networking.nftables.enable = lib.mkDefault (!config.virtualisation.docker.enable);
 
   services.userborn.enable = lib.mkDefault true;
 
-  # Upstream: "`true` if stateVersion is older than 23.11"
-  boot.swraid.enable = false;
+  # Rust-based bashless initialization system for systemd initrd
+  system.nixos-init.enable = true;
+  system.etc.overlay.enable = true; # required by nixos-init
 }

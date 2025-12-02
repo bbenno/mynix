@@ -1,8 +1,7 @@
 # NixOS Configuration related to Hetzner Cloud vServers.
-{ srvos, ... }:
+{ ... }:
 {
   imports = [
-    srvos.nixosModules.hardware-hetzner-cloud
     ./virtual.nix
   ];
 

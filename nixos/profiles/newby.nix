@@ -1,7 +1,13 @@
+# NixOS configs for desktop used by non-expert.
+#
 # See also:
 # - https://github.com/yvan-sraka/ricochets/blob/main/nixos/opiniated.nix
 
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  ...
+}:
 {
   # Enable OpenGL (3D hardware-accelerated graphics).
   hardware.graphics.enable = true;

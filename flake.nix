@@ -15,7 +15,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, srvos }: (import ./.) // {
+  outputs = { self, ... }@inputs: (import ./. { inherit inputs; }) // {
     # packages.x86_64-linux.default = ...
   };
 }

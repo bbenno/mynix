@@ -2,12 +2,17 @@
   config,
   lib,
   pkgs,
-  srvos,
   ...
 }:
+let
+  firewallServices = {
+    nftables = "nftables";
+    iptables = "firewall";
+    firewalld = "firewalld";
+  };
+in
 {
   imports = [
-    srvos.nixosModules.server
     ../profiles/cli.nix
     ../features/auto-gc.nix
     ../features/auto-optimise.nix
@@ -29,7 +34,7 @@
       service_status = {
         SSH = "sshd";
         Accounts = "userborn";
-        Firewall = if config.networking.nftables.enable then "nftables" else "firewall";
+        Firewall = firewallServices.${config.networking.firewall.backend};
       };
       uptime.prefix = "Up";
       filesystems = {
@@ -44,5 +49,5 @@
     };
   };
 
-  boot.tmp.useTmpfs = true;
+  boot.tmp.useTmpfs = lib.mkDefault true;
 }
