@@ -1,0 +1,3 @@
+= MyNix
+
+Supported NixOS Version: 25.11
