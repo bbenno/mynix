@@ -8,9 +8,11 @@
   #];
 
   inputs = {
-    # nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable-small";
-    srvos.url = "github:nix-community/srvos";
-    nixpkgs.follows = "srvos/nixpkgs";
+    nixpkgs.url = "github:nixos/nixpkgs/?ref=nixos-25.11";
+    srvos = {
+      url = "github:nix-community/srvos";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = { self, nixpkgs, srvos }: (import ./.) // {
