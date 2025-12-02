@@ -31,11 +31,65 @@ in
         color = "light_red";
         command = "${lib.getExe pkgs.hostname} | ${lib.getExe pkgs.figlet} -f slant";
       };
-      service_status = {
-        SSH = "sshd";
-        Accounts = "userborn";
-        Firewall = firewallServices.${config.networking.firewall.backend};
-      };
+      service_status =
+        let
+          inherit (lib) optionalAttrs;
+          inherit (config.services)
+            alloy
+            grafana
+            mattermost
+            n8n
+            nginx
+            paperless
+            postgresql
+            prometheus
+            rustdesk-server
+            vaultwarden
+            wiki-js
+            ;
+        in
+        {
+          SSH = "sshd";
+          Accounts = "userborn";
+          Firewall = firewallServices.${config.networking.firewall.backend};
+        }
+        // optionalAttrs alloy.enable {
+          "Alloy" = "alloy";
+        }
+        // optionalAttrs nginx.enable {
+          "Nginx" = "nginx";
+        }
+        // optionalAttrs grafana.enable {
+          "Grafana" = "grafana";
+        }
+        // optionalAttrs mattermost.enable {
+          "Mattermost" = "mattermost";
+        }
+        // optionalAttrs n8n.enable {
+          "N8n" = "n8n";
+        }
+        // optionalAttrs paperless.enable {
+          "Paperless" = "paperless-web";
+          "Tika" = "tika";
+        }
+        // optionalAttrs paperless.enable {
+          "PostgreSQL" = "postgresql";
+        }
+        // optionalAttrs rustdesk-server.enable {
+          "Rustdesk" = "rustdesk-signal";
+        }
+        // optionalAttrs prometheus.exporters.storagebox.enable {
+          "Storagebox Exporter" = "prometheus-storagebox-exporter";
+        }
+        // optionalAttrs vaultwarden.enable {
+          "Vaultwarden" = "vaultwarden";
+        }
+        // optionalAttrs wiki-js.enable {
+          "Wiki.js" = "wiki-js";
+        }
+        // optionalAttrs (builtins.hasAttr "sops" config) {
+          "Sops" = "sops-install-secrets";
+        };
       uptime.prefix = "Up";
       filesystems = {
         root = "/";
