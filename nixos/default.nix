@@ -36,8 +36,18 @@ rec {
       ./runtimes/virtual.nix
     ];
   };
-  runtime.proxmox-ct = ./runtimes/proxmox-ct.nix;
-  runtime.proxmox-vm = ./runtimes/proxmox-vm.nix;
+  runtime.proxmox-ct = {
+    imports = [
+      runtime.virtual
+      ./runtimes/proxmox-ct.nix
+    ];
+  };
+  runtime.proxmox-vm = {
+    imports = [
+      runtime.virtual
+      ./runtimes/proxmox-vm.nix
+    ];
+  };
 
   profile.cli = ./profiles/cli.nix;
   profile.german = ./profiles/german.nix;
