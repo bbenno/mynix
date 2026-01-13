@@ -17,6 +17,7 @@ rec {
     imports = [
       installation
       ./install/hetzner-cloud.nix
+      ./install/bios-only.nix
     ];
   };
 
