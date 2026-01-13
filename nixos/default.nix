@@ -23,6 +23,7 @@ rec {
     ];
   };
 
+  runtime.installation = ./runtimes/installation.nix;
   runtime.hetzner = {
     imports = [
       srvos.nixosModules.hardware-hetzner-cloud
