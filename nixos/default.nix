@@ -59,5 +59,5 @@ rec {
       ./profiles/modern.nix
     ];
   };
-  profile.newby = ./profiles/newby.nix;
+  profile.newbie = ./profiles/newbie.nix;
 }
