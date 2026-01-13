@@ -12,6 +12,14 @@ rec {
   feature.cloud-init = srvos.nixosModules.mixins-cloud-init;
   feature.systemd-boot = srvos.nixosModules.mixins-systemd-boot;
 
+  installation = ./install/configuration.nix;
+  install.hetzner-cloud = {
+    imports = [
+      installation
+      ./install/hetzner-cloud.nix
+    ];
+  };
+
   role.router = ./roles/router.nix;
   role.server = {
     imports = [
@@ -23,7 +31,6 @@ rec {
     ];
   };
 
-  runtime.installation = ./runtimes/installation.nix;
   runtime.hetzner = {
     imports = [
       srvos.nixosModules.hardware-hetzner-cloud
