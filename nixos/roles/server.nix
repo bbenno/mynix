@@ -32,9 +32,11 @@ in
             alloy
             grafana
             mattermost
+            mysql
             n8n
             nginx
             paperless
+            postfix
             postgresql
             prometheus
             rustdesk-server
@@ -50,30 +52,36 @@ in
         // optionalAttrs alloy.enable {
           "Alloy" = "alloy";
         }
-        // optionalAttrs nginx.enable {
-          "Nginx" = "nginx";
-        }
         // optionalAttrs grafana.enable {
           "Grafana" = "grafana";
         }
         // optionalAttrs mattermost.enable {
           "Mattermost" = "mattermost";
         }
+        // optionalAttrs mysql.enable {
+          "MySQL" = "mysql";
+        }
         // optionalAttrs n8n.enable {
           "N8n" = "n8n";
+        }
+        // optionalAttrs nginx.enable {
+          "Nginx" = "nginx";
         }
         // optionalAttrs paperless.enable {
           "Paperless" = "paperless-web";
           "Tika" = "tika";
         }
-        // optionalAttrs paperless.enable {
-          "PostgreSQL" = "postgresql";
+        // optionalAttrs postfix.enable {
+          "Postfix" = "postfix";
         }
-        // optionalAttrs rustdesk-server.enable {
-          "Rustdesk" = "rustdesk-signal";
+        // optionalAttrs postgresql.enable {
+          "PostgreSQL" = "postgresql";
         }
         // optionalAttrs prometheus.exporters.storagebox.enable {
           "Storagebox Exporter" = "prometheus-storagebox-exporter";
+        }
+        // optionalAttrs rustdesk-server.enable {
+          "Rustdesk" = "rustdesk-signal";
         }
         // optionalAttrs vaultwarden.enable {
           "Vaultwarden" = "vaultwarden";
