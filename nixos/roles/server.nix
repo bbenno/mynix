@@ -17,12 +17,14 @@ in
   ];
 
   programs.htop.enable = true;
+
   programs.mosh.enable = true;
+
   programs.rust-motd = {
     enable = true;
     settings = {
       banner = {
-        color = "light_red";
+        color = lib.mkDefault "light_red";
         command = "${lib.getExe pkgs.hostname} | ${lib.getExe pkgs.figlet} -f slant";
       };
       service_status =
