@@ -45,6 +45,11 @@ in
             vaultwarden
             wiki-js
             ;
+
+          inherit (config.virtualisation)
+            docker
+            podman
+            ;
         in
         {
           SSH = "sshd";
@@ -53,6 +58,9 @@ in
         }
         // optionalAttrs alloy.enable {
           "Alloy" = "alloy";
+        }
+        // optionalAttrs docker.enable {
+          "Docker" = "docker";
         }
         // optionalAttrs grafana.enable {
           "Grafana" = "grafana";
@@ -72,6 +80,9 @@ in
         // optionalAttrs paperless.enable {
           "Paperless" = "paperless-web";
           "Tika" = "tika";
+        }
+        // optionalAttrs podman.enable {
+          "Podman" = "podman";
         }
         // optionalAttrs postfix.enable {
           "Postfix" = "postfix";
