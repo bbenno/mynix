@@ -1,0 +1,25 @@
+discovery.relabel "wireguard_exporter" {
+  targets = [{
+    __address__ = "localhost:@port@",
+  }]
+
+  rule {
+    target_label = "instance"
+    replacement  = constants.hostname
+  }
+
+  rule {
+    target_label = "job"
+    replacement  = "integrations/wireguard_exporter"
+  }
+}
+
+prometheus.scrape "wireguard_exporter" {
+  targets         = discovery.relabel.wireguard_exporter.output
+  forward_to      = [prometheus.relabel.wireguard_exporter.receiver]
+  scrape_interval = "30s"
+}
+
+prometheus.relabel "wireguard_exporter" {
+  forward_to = [prometheus.remote_write.metrics_service.receiver]
+}
