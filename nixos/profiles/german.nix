@@ -18,4 +18,11 @@
       LC_IDENTIFICATION = "de_DE.UTF-8";
     };
   };
+
+  console.keyMap = "de";
+
+  services.xserver.xkb = {
+    layout = "de";
+    variant = "";
+  };
 }
