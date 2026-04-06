@@ -9,6 +9,7 @@ rec {
   feature.auto-upgrade = ./features/auto-upgrade.nix;
   feature.autologin = ./features/autologin.nix;
   feature.no-auth-ssh = ./features/no_auth_ssh.nix;
+  feature.plymouth-boot = ./features/plymouth-boot.nix;
   feature.cloud-init = srvos.nixosModules.mixins-cloud-init;
   feature.systemd-boot = srvos.nixosModules.mixins-systemd-boot;
 
