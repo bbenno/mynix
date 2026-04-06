@@ -13,6 +13,8 @@
   hardware.graphics.enable = true;
 
   services.flatpak.enable = true;
+  xdg.portal.enable = true;
+
   # Enable NextDNS (custom DNS that blocks ads by default).
   services.nextdns.enable = true;
   services.openssh.enable = true;
