@@ -2,6 +2,7 @@
   pkgs,
   ...
 }:
+# https://wiki.nixos.org/wiki/Plymouth
 {
   boot = {
     plymouth =
@@ -10,7 +11,6 @@
       in
       {
         enable = true;
-        inherit theme_name;
         themePackages = [
           # By default we would install all themes
           (pkgs.adi1090x-plymouth-themes.override {
