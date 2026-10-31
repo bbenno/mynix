@@ -1,3 +1,32 @@
 = MyNix
 
-Supported NixOS Version: 25.11
+Library of NixOS modules, no hosts.
+Supported NixOS version: 25.11
+
+== Usage
+
+[source,nix]
+----
+{
+  inputs.mynix.url = "github:bbenno/mynix";
+  # ...
+  modules = [ mynix.nixosModules.role.server mynix.nixosModules.runtime.hetzner ];
+}
+----
+
+`nixosModules` is grouped into `feature`, `profile`, `role`, `runtime` and `install`.
+Options live under `mynix.*`.
+
+== Optional inputs
+
+`feature.sops` and `install.*` use sops-nix and disko only if the consumer passes them as `specialArgs` (`sops`, `disko`).
+mynix itself does not depend on them.
+
+== Alloy
+
+`nixos/share/alloy/*.alloy` are Grafana Alloy snippets.
+Substitute `@prometheusUrl@`, `@prometheusUser@`, `@lokiUrl@` and `@lokiUser@`; the key is read from `GCLOUD_RW_API_KEY`.
+
+== Development
+
+`nix fmt` formats, `nix flake check` evaluates the module combinations.
