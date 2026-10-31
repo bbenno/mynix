@@ -11,6 +11,7 @@ in
     sshUser = lib.mkOption {
       type = lib.types.str;
       default = "root";
+      description = "User whose password is emptied and who may log in over SSH without one.";
     };
   };
 

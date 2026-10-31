@@ -11,6 +11,8 @@ in
     gc-retention = lib.mkOption {
       type = lib.types.str;
       default = "14d";
+      example = "30d";
+      description = "Garbage collection deletes generations older than this (`--delete-older-than`).";
     };
   };
 
