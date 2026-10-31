@@ -1,15 +1,15 @@
 {
+  lib,
   modulesPath,
-  disko,
   ...
-}:
+}@args:
 
 {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
-
-    disko.nixosModules.disko
-  ];
+  ]
+  # disko comes from the consumer via specialArgs.
+  ++ lib.optional (args ? disko) args.disko.nixosModules.disko;
 
   boot.loader.efi.canTouchEfiVariables = true;
 

@@ -8,12 +8,19 @@ rec {
   feature.auto-optimise = ./features/auto-optimise.nix;
   feature.auto-upgrade = ./features/auto-upgrade.nix;
   feature.autologin = ./features/autologin.nix;
+  feature.sops = ./features/sops.nix;
   feature.no-auth-ssh = ./features/no_auth_ssh.nix;
   feature.plymouth-boot = ./features/plymouth-boot.nix;
   feature.cloud-init = srvos.nixosModules.mixins-cloud-init;
   feature.systemd-boot = srvos.nixosModules.mixins-systemd-boot;
 
   installation = ./install/configuration.nix;
+  install.disko-gpt = {
+    imports = [
+      installation
+      ./install/disko-config.nix
+    ];
+  };
   install.hetzner-cloud = {
     imports = [
       installation
