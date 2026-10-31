@@ -17,9 +17,5 @@
 
   services.userborn.enable = lib.mkDefault true;
 
-  # Rust-based bashless initialization system for systemd initrd
-  #system.nixos-init.enable = true;
-  #system.etc.overlay.enable = true; # required by nixos-init
-
   boot.swraid.enable = false;
 }

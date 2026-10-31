@@ -14,23 +14,11 @@ in
     content = {
       type = "gpt";
       partitions = {
-        # for BIOS boot
         boot = {
           name = "boot";
           size = "1M";
           type = "EF02";
         };
-
-        # EFI partition
-        #ESP = {
-        #  size = "500M";
-        #  type = "EF00";
-        #  content = {
-        #    type = "filesystem";
-        #    format = "vfat";
-        #    mountpoint = "/boot/efi";
-        #  };
-        #};
 
         esp = {
           name = "ESP";

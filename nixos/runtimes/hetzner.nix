@@ -10,5 +10,4 @@
     "2a01:4ff:ff00::add:2"
   ];
 
-  #boot.loader.grub.device = "/dev/sda";
 }

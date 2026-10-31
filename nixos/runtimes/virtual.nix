@@ -12,24 +12,6 @@
 
   powerManagement.enable = false;
 
-  #fileSystems."/" = {
-  #  device = "/dev/disk/by-label/nixos";
-  #  #autoResize = true;
-  #  fsType = "ext4";
-  #};
-
-  ##boot.growPartition = true;
-  #boot.loader = {
-  #  grub.device = "/dev/vda";
-  #  grub.splashImage = null;
-  #  timeout = 1;
-  #};
-
-  #documentation.man.enable = true;
-  #documentation.enable = true;
-
-  #fonts.fontconfig.enable = lib.mkDefault false;
-
   services.cloud-init.settings = {
     # Users and hostname are declarative (userborn, immutable /etc/passwd).
     preserve_hostname = lib.mkForce true;

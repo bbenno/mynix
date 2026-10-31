@@ -12,9 +12,6 @@ let
   };
 in
 {
-  environment.systemPackages = [
-    pkgs.rsync
-  ];
 
   programs.htop.enable = true;
 

@@ -4,7 +4,6 @@
 # - https://github.com/yvan-sraka/ricochets/blob/main/nixos/opiniated.nix
 
 {
-  config,
   pkgs,
   ...
 }:
