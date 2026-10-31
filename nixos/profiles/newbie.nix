@@ -4,15 +4,20 @@
 # - https://github.com/yvan-sraka/ricochets/blob/main/nixos/opiniated.nix
 
 {
+  lib,
   pkgs,
   ...
 }:
 {
+  # Desktops reboot on demand, not on a schedule.
+  system.autoUpgrade.allowReboot = lib.mkOverride 900 false;
+
   # Enable OpenGL (3D hardware-accelerated graphics).
   hardware.graphics.enable = true;
 
   services.flatpak.enable = true;
   xdg.portal.enable = true;
+  xdg.portal.extraPortals = lib.mkDefault [ pkgs.xdg-desktop-portal-gtk ];
 
   # Enable NextDNS (custom DNS that blocks ads by default).
   services.nextdns.enable = true;
@@ -25,12 +30,10 @@
   services.envfs.enable = true;
   programs.nix-ld.enable = true;
 
-  nix.gc.automatic = true;
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
   nixpkgs.config.allowUnfree = true;
 
-  system.autoUpgrade.enable = true;
 }

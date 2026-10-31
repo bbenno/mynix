@@ -76,5 +76,11 @@ rec {
       ./profiles/modern.nix
     ];
   };
-  profile.newbie = ./profiles/newbie.nix;
+  profile.newbie = {
+    imports = [
+      feature.auto-gc
+      feature.auto-upgrade
+      ./profiles/newbie.nix
+    ];
+  };
 }
