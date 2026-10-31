@@ -20,8 +20,8 @@ in
     nix.gc = {
       automatic = true;
       options = "--delete-older-than ${cfg.gc-retention}";
-      persistent = false;
-      dates = "5:00"; # daily
+      persistent = lib.mkDefault false;
+      dates = lib.mkDefault "5:00"; # daily
       # randomizedDelaySec = "60min";
     };
   };

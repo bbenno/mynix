@@ -6,7 +6,7 @@
   system.autoUpgrade = {
     enable = true;
     # We do not want any troubles at weekend, right?
-    dates = "Mon..Thu 03:00";
+    dates = lib.mkDefault "Mon..Thu 03:00";
     randomizedDelaySec = "60min";
 
     allowReboot = lib.mkDefault true;
