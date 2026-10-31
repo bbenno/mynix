@@ -9,8 +9,12 @@
   ...
 }:
 {
-  # Desktops reboot on demand, not on a schedule.
-  system.autoUpgrade.allowReboot = lib.mkOverride 900 false;
+  # Desktops are not always on at night: run daily and catch up missed runs.
+  system.autoUpgrade.dates = "daily";
+  nix.gc.dates = "daily";
+  nix.gc.persistent = true;
+  # Reboot on demand, not on a schedule.
+  system.autoUpgrade.allowReboot = false;
 
   # Enable OpenGL (3D hardware-accelerated graphics).
   hardware.graphics.enable = true;
