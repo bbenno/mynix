@@ -22,19 +22,15 @@
         runtime
         ;
 
-      stub =
-        { pkgs, ... }:
-        {
-          fileSystems."/" = {
-            device = lib.mkDefault "/dev/vda1";
-            fsType = lib.mkDefault "ext4";
-          };
-          boot.loader.grub.enable = false;
-          system.stateVersion = "25.11";
-          users.allowNoPasswordLogin = true;
-          # newbie expects a desktop environment to provide a portal backend
-          xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+      stub = {
+        fileSystems."/" = {
+          device = lib.mkDefault "/dev/vda1";
+          fsType = lib.mkDefault "ext4";
         };
+        boot.loader.grub.enable = false;
+        system.stateVersion = "25.11";
+        users.allowNoPasswordLogin = true;
+      };
       combinations = {
         server = [ role.server ];
         hetzner = [
