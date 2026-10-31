@@ -12,10 +12,69 @@
   outputs =
     { nixpkgs, ... }@inputs:
     let
-      forAllSystems = nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed;
+      inherit (nixpkgs) lib;
+      forAllSystems = lib.genAttrs lib.systems.flakeExposed;
+      mynix = import ./. { inherit inputs; };
+      inherit (mynix.nixosModules)
+        feature
+        profile
+        role
+        runtime
+        ;
+
+      stub =
+        { pkgs, ... }:
+        {
+          fileSystems."/" = {
+            device = lib.mkDefault "/dev/vda1";
+            fsType = lib.mkDefault "ext4";
+          };
+          boot.loader.grub.enable = false;
+          system.stateVersion = "25.11";
+          users.allowNoPasswordLogin = true;
+          # newbie expects a desktop environment to provide a portal backend
+          xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+        };
+      combinations = {
+        server = [ role.server ];
+        hetzner = [
+          role.server
+          runtime.hetzner
+        ];
+        proxmox-ct = [ runtime.proxmox-ct ];
+        proxmox-vm = [ runtime.proxmox-vm ];
+        profiles = builtins.attrValues profile;
+        features = builtins.attrValues (builtins.removeAttrs feature [ "systemd-boot" ]);
+      };
     in
-    (import ./. { inherit inputs; })
+    mynix
     // {
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
+
+      # Evaluate each module combination; building is left to consumers.
+      checks = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        lib.mapAttrs (
+          name: modules:
+          let
+            eval = lib.nixosSystem {
+              inherit system;
+              modules = modules ++ [ stub ];
+            };
+          in
+          pkgs.writeText "eval-${name}" (
+            builtins.unsafeDiscardStringContext eval.config.system.build.toplevel.drvPath
+          )
+        ) combinations
+        // {
+          format = pkgs.runCommand "check-format" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
+            nixfmt --check ${./.}/flake.nix ${./.}/default.nix $(find ${./.}/nixos -name '*.nix')
+            touch $out
+          '';
+        }
+      );
     };
 }
