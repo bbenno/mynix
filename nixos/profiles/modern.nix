@@ -9,7 +9,8 @@
 
   environment.ldso32 = null;
 
-  boot.initrd.systemd.enable = lib.mkDefault true;
+  # Scripted initrd was removed in 26.05; systemd stage 1 is the only mode there.
+  boot.initrd.systemd.enable = lib.mkIf (lib.versionOlder lib.version "26.05") (lib.mkDefault true);
 
   # if you have Docker enabled you will not be able to use nftables without intervention.
   # Docker uses iptables internally to setup NAT for containers.

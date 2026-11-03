@@ -22,7 +22,7 @@
 
     # Enable "Silent boot"
     consoleLogLevel = 3;
-    initrd.verbose = false;
+    initrd.verbose = lib.mkIf (lib.versionOlder lib.version "26.05") false;
     kernelParams = [
       "quiet"
       "splash"
