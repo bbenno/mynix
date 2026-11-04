@@ -23,9 +23,9 @@
 
   # Cache DNS lookups to improve performance
   services.resolved = {
-    extraConfig = ''
-      Cache=true
-      CacheFromLocalhost=true
-    '';
+    settings.Resolve = {
+      Cache = true;
+      CacheFromLocalhost = true;
+    };
   };
 }
