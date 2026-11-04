@@ -1,7 +1,7 @@
 = MyNix
 
 Library of NixOS modules, no hosts.
-Supported NixOS version: 25.11
+Supported NixOS version: 26.05
 
 == Usage
 

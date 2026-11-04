@@ -2,7 +2,7 @@
   description = "Personal (Server-targeting) NixOS configuration";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/?ref=nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/?ref=nixos-26.05";
     srvos = {
       url = "github:nix-community/srvos";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -28,7 +28,7 @@
           fsType = lib.mkDefault "ext4";
         };
         boot.loader.grub.enable = false;
-        system.stateVersion = "25.11";
+        system.stateVersion = "26.05";
         users.allowNoPasswordLogin = true;
       };
       combinations = {
