@@ -37,6 +37,10 @@
           role.server
           runtime.hetzner
         ];
+        hetzner-ipv6 = [
+          runtime.hetzner
+          { mynix.runtime.hetzner.ipv6Address = "2001:db8::1/64"; }
+        ];
         proxmox-ct = [ runtime.proxmox-ct ];
         proxmox-vm = [ runtime.proxmox-vm ];
         profiles = builtins.attrValues profile;
