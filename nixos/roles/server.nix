@@ -26,7 +26,10 @@ in
       };
       service_status =
         let
-          inherit (lib) optionalAttrs;
+          inherit (lib) optionalAttrs any;
+          hasWireguard = any (n: n.netdevConfig.Kind or "" == "wireguard") (
+            lib.attrValues config.systemd.network.netdevs
+          );
           inherit (config.services)
             alloy
             grafana
@@ -52,6 +55,9 @@ in
           SSH = "sshd";
           Accounts = "userborn";
           Firewall = firewallServices.${config.networking.firewall.backend};
+        }
+        // optionalAttrs hasWireguard {
+          "WireGuard" = "systemd-networkd";
         }
         // optionalAttrs alloy.enable {
           "Alloy" = "alloy";
