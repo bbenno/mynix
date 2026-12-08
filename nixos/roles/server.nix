@@ -122,4 +122,11 @@ in
   };
 
   boot.tmp.useTmpfs = lib.mkDefault true;
+
+  # srvos/systemd cap the journal at 10% of the disk (max 4G)
+  services.journald.settings.Journal.SystemMaxUse = lib.mkDefault "500M";
+
+  # keep the boot menu short; older generations stay in the store until GC
+  boot.loader.grub.configurationLimit = lib.mkDefault 5;
+  boot.loader.systemd-boot.configurationLimit = lib.mkDefault 5;
 }
