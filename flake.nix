@@ -2,7 +2,7 @@
   description = "Personal (Server-targeting) NixOS configuration";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/?ref=nixos-26.05";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     srvos = {
       url = "github:nix-community/srvos";
       inputs.nixpkgs.follows = "nixpkgs";
