@@ -11,7 +11,12 @@ rec {
   feature.sops = ./features/sops.nix;
   feature.no-auth-ssh = ./features/no-auth-ssh.nix;
   feature.plymouth-boot = ./features/plymouth-boot.nix;
-  feature.cloud-init = srvos.nixosModules.mixins-cloud-init;
+  feature.cloud-init = {
+    imports = [
+      srvos.nixosModules.mixins-cloud-init
+      ./features/cloud-init.nix
+    ];
+  };
   feature.systemd-boot = srvos.nixosModules.mixins-systemd-boot;
 
   installation = ./install/configuration.nix;
@@ -43,6 +48,7 @@ rec {
   runtime.hetzner = {
     imports = [
       srvos.nixosModules.hardware-hetzner-cloud
+      ./features/cloud-init.nix
       runtime.virtual
       ./runtimes/hetzner.nix
     ];
