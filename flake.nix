@@ -78,7 +78,7 @@
     in
     mynix
     // {
-      formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
+      formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
 
       # Evaluate each module combination; building is left to consumers.
       checks = forAllSystems (
