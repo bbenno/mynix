@@ -48,6 +48,13 @@
         proxmox-ct = [ runtime.proxmox-ct ];
         proxmox-vm = [ runtime.proxmox-vm ];
         profiles = builtins.attrValues profile;
+        nginx-hardening = [
+          feature.nginx-hardening
+          {
+            services.nginx.enable = true;
+            mynix.nginx.hardening.enable = true;
+          }
+        ];
         features = builtins.attrValues (builtins.removeAttrs feature [ "systemd-boot" ]);
       };
     in
