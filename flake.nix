@@ -64,6 +64,7 @@
             };
             services.phpfpm.pools.www = {
               user = "nobody";
+              phpOptions.log_errors = true;
               settings = {
                 "listen" = "/run/php.sock";
                 "pm" = "static";
