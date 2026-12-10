@@ -55,6 +55,23 @@
             mynix.nginx.hardening.enable = true;
           }
         ];
+        php-mail = [
+          feature.php-mail
+          {
+            mynix.php-mail = {
+              enable = true;
+              pools = [ "www" ];
+            };
+            services.phpfpm.pools.www = {
+              user = "nobody";
+              settings = {
+                "listen" = "/run/php.sock";
+                "pm" = "static";
+                "pm.max_children" = 1;
+              };
+            };
+          }
+        ];
         features = builtins.attrValues (builtins.removeAttrs feature [ "systemd-boot" ]);
       };
     in
