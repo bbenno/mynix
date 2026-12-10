@@ -11,6 +11,7 @@ rec {
   feature.sops = ./features/sops.nix;
   feature.no-auth-ssh = ./features/no-auth-ssh.nix;
   feature.nginx-hardening = ./features/nginx-hardening.nix;
+  feature.php-mail = ./features/php-mail.nix;
   feature.plymouth-boot = ./features/plymouth-boot.nix;
   feature.cloud-init = {
     imports = [
