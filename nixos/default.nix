@@ -10,6 +10,7 @@ rec {
   feature.autologin = ./features/autologin.nix;
   feature.sops = ./features/sops.nix;
   feature.no-auth-ssh = ./features/no-auth-ssh.nix;
+  feature.nginx-hardening = ./features/nginx-hardening.nix;
   feature.plymouth-boot = ./features/plymouth-boot.nix;
   feature.cloud-init = {
     imports = [
