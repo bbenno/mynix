@@ -31,7 +31,7 @@ in
     };
 
     services.phpfpm.pools = lib.genAttrs cfg.pools (_: {
-      phpOptions.sendmail_path = "${lib.getExe pkgs.msmtp} --host=localhost --port=25 --tls=off --timeout=10 --read-envelope-from -t";
+      phpOptions.sendmail_path = ''"${lib.getExe pkgs.msmtp} --host=localhost --port=25 --tls=off --timeout=10 --read-envelope-from -t"'';
     });
   };
 }

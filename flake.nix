@@ -99,6 +99,23 @@
           )
         ) combinations
         // {
+          # An unquoted `=` in sendmail_path is an ini syntax error that truncates the value.
+          php-mail-ini =
+            let
+              eval = lib.nixosSystem {
+                inherit system;
+                modules = combinations.php-mail ++ [ stub ];
+              };
+              ini = pkgs.writeText "pool.ini" (
+                lib.generators.toKeyValue {
+                  mkKeyValue = lib.generators.mkKeyValueDefault { } " = ";
+                } eval.config.services.phpfpm.pools.www.phpOptions
+              );
+            in
+            pkgs.runCommand "check-php-mail-ini" { nativeBuildInputs = [ pkgs.php ]; } ''
+              php -n -c ${ini} -r 'exit(str_contains(ini_get("sendmail_path"), "--read-envelope-from -t") ? 0 : 1);'
+              touch $out
+            '';
           format = pkgs.runCommand "check-format" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
             nixfmt --check ${./.}/flake.nix ${./.}/default.nix $(find ${./.}/nixos -name '*.nix')
             touch $out
