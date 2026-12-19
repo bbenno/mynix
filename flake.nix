@@ -19,6 +19,14 @@
         "aarch64-linux"
       ];
       mynix = import ./. { inherit inputs; };
+      mkDocs =
+        system:
+        import ./docs.nix {
+          inherit lib;
+          pkgs = nixpkgs.legacyPackages.${system};
+          nixosModules = mynix.nixosModules;
+          repoUrl = "https://github.com/bbenno/mynix";
+        };
       inherit (mynix.nixosModules)
         feature
         profile
@@ -100,6 +108,11 @@
     mynix
     // {
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
+
+      packages = forAllSystems (system: rec {
+        docs = mkDocs system;
+        default = docs;
+      });
 
       devShells = forAllSystems (
         system:
@@ -208,8 +221,10 @@
               alloy validate ${config}
               touch $out
             '';
+          # Strict build: broken links and undocumented modules fail.
+          docs = mkDocs system;
           format = pkgs.runCommand "check-format" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
-            nixfmt --check ${./.}/flake.nix ${./.}/default.nix $(find ${./.}/nixos -name '*.nix')
+            nixfmt --check ${./.}/flake.nix ${./.}/default.nix ${./.}/docs.nix $(find ${./.}/nixos -name '*.nix')
             touch $out
           '';
         }

@@ -1,0 +1,31 @@
+site_name: MyNix
+site_description: NixOS modules for servers
+site_url: https://bbenno.github.io/mynix/
+repo_name: bbenno/mynix
+repo_url: https://github.com/bbenno/mynix
+edit_uri: edit/master/docs
+
+theme:
+  name: material
+  font: false
+  features:
+    - content.code.copy
+    - navigation.sections
+
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Modules:
+      - Roles: roles.md
+      - Runtimes: runtimes.md
+      - Profiles: profiles.md
+      - Features: features.md
+      - Install: install.md
+  - Options: options.md
+  - Alloy snippets: alloy.md

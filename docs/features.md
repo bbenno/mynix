@@ -1,0 +1,68 @@
+# Features
+
+One self-contained behaviour each. Most are inert until their option is set.
+
+## `feature.audited`
+
+auditd with the audit subsystem enabled.
+
+## `feature.auto-gc`
+
+Scheduled garbage collection of generations older than `mynix.gc-retention` (default 14 days), daily at 05:00.
+
+## `feature.auto-optimise`
+
+Weekly Nix store optimisation (Mondays, 01:30).
+
+## `feature.auto-upgrade`
+
+`system.autoUpgrade` Monday to Thursday at 03:00 with a randomised delay.
+Reboots only inside 02:00 to 05:00, unless overridden.
+
+## `feature.autologin`
+
+Console and display-manager autologin for `mynix.ttyUser` (default `root`).
+
+## `feature.cloud-init`
+
+srvos cloud-init mixin.
+Its generated `10-cloud-init-*.network` units sort before NixOS' own and hide static routes or addresses of the host config.
+Hosts with static networking set `mynix.cloud-init.network = false`.
+
+## `feature.nginx-hardening`
+
+Layer-7 DoS baseline for nginx behind `mynix.nginx.hardening.enable`: rate and connection zones, slowloris timeouts, a bad user-agent map.
+Zones are prefixed `mynix_`. Virtual hosts opt in:
+
+```nginx
+limit_req zone=mynix_perip burst=40 nodelay;
+limit_conn mynix_perip_conn 50;
+if ($mynix_bad_ua) { return 444; }
+```
+
+## `feature.php-mail`
+
+PHP `mail()` through msmtp to a loopback-only postfix.
+Enable with `mynix.php-mail.enable` and list the `services.phpfpm.pools` that should use it in `mynix.php-mail.pools`.
+
+## `feature.plymouth-boot`
+
+Silent boot with a Plymouth splash theme and quiet kernel parameters.
+
+## `feature.sops`
+
+sops-nix with the SSH host key as age identity (`/etc/ssh/ssh_host_ed25519_key`).
+Needs `sops` in `specialArgs`, otherwise the module does nothing.
+
+## `feature.no-auth-ssh`
+
+!!! warning
+    Anyone who can reach SSH gets in without credentials.
+    Use it only for throwaway installers or isolated networks.
+
+Empties the password of `mynix.sshUser` (default `root`) and allows SSH login with it.
+Evaluation fails unless `mynix.no-auth-ssh.acknowledge = true`, and a warning stays on afterwards.
+
+## `feature.systemd-boot`
+
+srvos systemd-boot mixin.
