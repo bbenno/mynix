@@ -37,6 +37,21 @@
       };
       combinations = {
         server = [ role.server ];
+        motd = [
+          role.server
+          {
+            services.fail2ban.enable = true;
+            services.phpfpm.pools.www = {
+              user = "nobody";
+              settings = {
+                "listen" = "/run/php.sock";
+                "pm" = "static";
+                "pm.max_children" = 1;
+              };
+            };
+            mynix.motd.services."My App" = "myapp";
+          }
+        ];
         hetzner = [
           role.server
           runtime.hetzner
@@ -133,6 +148,25 @@
               php -n -c ${ini} -r 'exit(str_contains(ini_get("sendmail_path"), "--read-envelope-from -t") ? 0 : 1);'
               touch $out
             '';
+          # Detected, per-pool and host-added entries show up; disabled services do not.
+          motd-services =
+            let
+              eval = lib.nixosSystem {
+                inherit system;
+                modules = combinations.motd ++ [ stub ];
+              };
+              s = eval.config.programs.rust-motd.settings.service_status;
+            in
+            assert
+              s == {
+                SSH = "sshd";
+                Accounts = "userborn";
+                Firewall = "firewall";
+                Fail2ban = "fail2ban";
+                "PHP-FPM www" = "phpfpm-www";
+                "My App" = "myapp";
+              };
+            pkgs.writeText "check-motd-services" (builtins.toJSON s);
           format = pkgs.runCommand "check-format" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
             nixfmt --check ${./.}/flake.nix ${./.}/default.nix $(find ${./.}/nixos -name '*.nix')
             touch $out
