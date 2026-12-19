@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Merges once the required checks of the branch protection pass.
-      - run: gh pr merge --auto --squash "$URL"
+      - run: gh pr merge --auto --rebase "$URL"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           URL: ${{ github.event.pull_request.html_url }}
