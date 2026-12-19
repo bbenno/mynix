@@ -167,6 +167,47 @@
                 "My App" = "myapp";
               };
             pkgs.writeText "check-motd-services" (builtins.toJSON s);
+          # All snippets together must form a valid Alloy config.
+          alloy =
+            let
+              dir = ./nixos/share/alloy;
+              render =
+                vars: file:
+                builtins.replaceStrings (map (k: "@${k}@") (lib.attrNames vars)) (lib.attrValues vars) (
+                  builtins.readFile "${dir}/${file}.alloy"
+                );
+              exporter =
+                name: port: interval:
+                render { inherit name port interval; } "exporter";
+              config = pkgs.writeText "check.alloy" (
+                lib.concatStringsSep "\n" (
+                  [
+                    (render {
+                      prometheusUrl = "http://localhost:9090/api/prom/push";
+                      prometheusUser = "user";
+                      lokiUrl = "http://localhost:3100/loki/api/v1/push";
+                      lokiUser = "user";
+                    } "base")
+                  ]
+                  ++ map (f: builtins.readFile "${dir}/${f}.alloy") [
+                    "check"
+                    "linux"
+                    "linux-logs"
+                    "nginx"
+                    "postgres"
+                  ]
+                  ++ [
+                    (exporter "ping_exporter" "9427" "30s")
+                    (exporter "storagebox_exporter" "9509" "300s")
+                    (exporter "wireguard_exporter" "9586" "30s")
+                  ]
+                )
+              );
+            in
+            pkgs.runCommand "check-alloy" { nativeBuildInputs = [ pkgs.grafana-alloy ]; } ''
+              alloy validate ${config}
+              touch $out
+            '';
           format = pkgs.runCommand "check-format" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''
             nixfmt --check ${./.}/flake.nix ${./.}/default.nix $(find ${./.}/nixos -name '*.nix')
             touch $out
