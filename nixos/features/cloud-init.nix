@@ -10,7 +10,10 @@
     description = "Let cloud-init configure the network interfaces (srvos default).";
   };
 
-  config.services.cloud-init.network.enable = lib.mkIf (!config.mynix.cloud-init.network) (
-    lib.mkForce false
-  );
+  # `services.cloud-init.network.enable` only toggles systemd.network; cloud-init itself
+  # must be told to skip network rendering.
+  config.services.cloud-init = lib.mkIf (!config.mynix.cloud-init.network) {
+    network.enable = lib.mkForce false;
+    settings.network.config = "disabled";
+  };
 }
