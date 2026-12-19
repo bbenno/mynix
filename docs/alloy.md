@@ -24,5 +24,3 @@ Substitute `@prometheusUrl@`, `@prometheusUser@`, `@lokiUrl@` and `@lokiUser@`; 
 | `@name@` | unique name, also the job suffix, for example `ping_exporter` |
 | `@port@` | exporter port on localhost |
 | `@interval@` | scrape interval, for example `30s` |
-
-The flake check `alloy` renders all snippets together and runs `alloy validate` on the result.

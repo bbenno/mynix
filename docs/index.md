@@ -4,7 +4,9 @@ Library of NixOS modules for servers, no hosts.
 Opinionated and personal, published as-is: no support, no stability guarantees.
 Supported NixOS version: 26.05.
 
-![Layers: a host imports roles, runtimes, profiles and features, which build on srvos and nixpkgs](assets/layers.svg)
+Everything is a NixOS module. The groups below only name the intent; modules import each other, and the module system merges them into one configuration.
+
+![Examples of modules importing modules: role.server imports profile.cli, feature.auto-gc and srvos server; runtime.hetzner imports runtime.virtual, which imports feature.autologin, and the srvos Hetzner hardware module](assets/layers.svg)
 
 ## Usage
 
@@ -54,7 +56,3 @@ nixpkgs.lib.nixosSystem {
 ```
 
 mynix itself depends only on nixpkgs and srvos.
-
-## Development
-
-`nix develop` provides `reuse`, `nix fmt` formats, `nix flake check` evaluates the module combinations and builds this site, `nix build .#docs` builds the site alone.
