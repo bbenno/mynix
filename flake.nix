@@ -86,6 +86,16 @@
     // {
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
 
+      devShells = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          default = pkgs.mkShell { packages = [ pkgs.reuse ]; };
+        }
+      );
+
       # Evaluate each module combination; building is left to consumers.
       checks = forAllSystems (
         system:

@@ -70,7 +70,7 @@ Substitute `@prometheusUrl@`, `@prometheusUser@`, `@lokiUrl@` and `@lokiUser@`; 
 
 == Development
 
-`nix fmt` formats, `nix flake check` evaluates the module combinations, `reuse lint` checks licensing.
+`nix develop` provides `reuse`. `nix fmt` formats, `nix flake check` evaluates the module combinations, `reuse lint` checks licensing.
 
 == License
 
