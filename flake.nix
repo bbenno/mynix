@@ -77,7 +77,9 @@
             };
           }
         ];
-        features = builtins.attrValues (builtins.removeAttrs feature [ "systemd-boot" ]);
+        features = builtins.attrValues (builtins.removeAttrs feature [ "systemd-boot" ]) ++ [
+          { mynix.no-auth-ssh.acknowledge = true; }
+        ];
       };
     in
     mynix
