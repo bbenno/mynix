@@ -13,7 +13,11 @@
     { nixpkgs, ... }@inputs:
     let
       inherit (nixpkgs) lib;
-      forAllSystems = lib.genAttrs lib.systems.flakeExposed;
+      # Many flakeExposed systems (e.g. armv6l) cannot evaluate NixOS or build the formatter.
+      forAllSystems = lib.genAttrs [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
       mynix = import ./. { inherit inputs; };
       inherit (mynix.nixosModules)
         feature
