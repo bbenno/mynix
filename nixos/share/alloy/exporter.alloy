@@ -1,0 +1,25 @@
+discovery.relabel "@name@" {
+  targets = [{
+    __address__ = "localhost:@port@",
+  }]
+
+  rule {
+    target_label = "instance"
+    replacement  = constants.hostname
+  }
+
+  rule {
+    target_label = "job"
+    replacement  = "integrations/@name@"
+  }
+}
+
+prometheus.scrape "@name@" {
+  targets         = discovery.relabel.@name@.output
+  forward_to      = [prometheus.relabel.@name@.receiver]
+  scrape_interval = "@interval@"
+}
+
+prometheus.relabel "@name@" {
+  forward_to = [prometheus.remote_write.metrics_service.receiver]
+}

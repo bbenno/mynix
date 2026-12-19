@@ -67,6 +67,7 @@ mynix itself does not depend on them.
 
 `nixos/share/alloy/*.alloy` are Grafana Alloy snippets.
 Substitute `@prometheusUrl@`, `@prometheusUser@`, `@lokiUrl@` and `@lokiUser@`; the key is read from `GCLOUD_RW_API_KEY`.
+`exporter.alloy` is a template for a Prometheus exporter on localhost: substitute `@name@` (unique, e.g. `ping_exporter`), `@port@` and `@interval@`, once per exporter.
 
 == Development
 
