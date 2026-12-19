@@ -1,5 +1,5 @@
 {
-  description = "Personal (Server-targeting) NixOS configuration";
+  description = "NixOS modules for servers: features, profiles, roles and runtimes";
 
   inputs = {
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
