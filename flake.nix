@@ -97,7 +97,8 @@
       );
 
       # Evaluate each module combination; building is left to consumers.
-      checks = forAllSystems (
+      # Checks build derivations, which only works for the CI runner's system.
+      checks = lib.genAttrs [ "x86_64-linux" ] (
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
