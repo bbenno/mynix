@@ -1,6 +1,7 @@
 = MyNix
 
 Library of NixOS modules, no hosts.
+Opinionated and personal, published as-is: no support, no stability guarantees.
 Supported NixOS version: 26.05
 
 == Usage
@@ -17,6 +18,46 @@ Supported NixOS version: 26.05
 `nixosModules` is grouped into `feature`, `profile`, `role`, `runtime` and `install`.
 Options live under `mynix.*`.
 
+== Modules
+
+[cols="1,3"]
+|===
+| `role.server` | srvos server baseline, `profile.cli`, auto-gc and auto-optimise, MOTD with service status
+| `role.router` | IP forwarding, nftables, optional default-drop of forwarded traffic
+
+| `runtime.hetzner` | Hetzner Cloud vServer: srvos hardware, cloud-init, optional static IPv6
+| `runtime.proxmox-ct` | Proxmox LXC container
+| `runtime.proxmox-vm` | Proxmox VM image
+| `runtime.virtual` | QEMU guest basics, declarative users and hostname with cloud-init
+
+| `profile.cli` | tmux, fish, neovim, starship, small CLI tools
+| `profile.german` | German timezone, locale and keyboard
+| `profile.modern` | latest kernel, nftables, userborn
+| `profile.newbie` | desktop defaults for non-experts
+
+| `feature.audited` | auditd
+| `feature.auto-gc` | scheduled garbage collection (`mynix.gc-retention`)
+| `feature.auto-optimise` | weekly store optimisation
+| `feature.auto-upgrade` | weekday upgrades inside a reboot window
+| `feature.autologin` | console autologin (`mynix.ttyUser`)
+| `feature.cloud-init` | srvos cloud-init, host networking wins over cloud-init
+| `feature.nginx-hardening` | L7 rate and connection limits
+| `feature.php-mail` | PHP `mail()` via msmtp and loopback postfix
+| `feature.plymouth-boot` | silent boot splash
+| `feature.sops` | sops-nix with the SSH host key (needs `sops`, see below)
+| `feature.no-auth-ssh` | SSH without credentials, see warning below
+| `feature.systemd-boot` | srvos systemd-boot mixin
+
+| `install.disko-gpt` | disko GPT layout for installation
+| `install.hetzner-cloud` | disko layout for Hetzner Cloud, BIOS boot
+|===
+
+== Warning
+
+`feature.no-auth-ssh` empties the password of `mynix.sshUser` and allows SSH login with it.
+Evaluation fails unless `mynix.no-auth-ssh.acknowledge = true`.
+Use it only for throwaway installers or isolated networks.
+
 == Optional inputs
 
 `feature.sops` and `install.*` use sops-nix and disko only if the consumer passes them as `specialArgs` (`sops`, `disko`).
@@ -29,4 +70,8 @@ Substitute `@prometheusUrl@`, `@prometheusUser@`, `@lokiUrl@` and `@lokiUser@`; 
 
 == Development
 
-`nix fmt` formats, `nix flake check` evaluates the module combinations.
+`nix fmt` formats, `nix flake check` evaluates the module combinations, `reuse lint` checks licensing.
+
+== License
+
+link:LICENSES/EUPL-1.2.txt[EUPL-1.2]
