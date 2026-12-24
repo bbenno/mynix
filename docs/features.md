@@ -23,6 +23,11 @@ Reboots only inside 02:00 to 05:00, unless overridden.
 
 Console and display-manager autologin for `mynix.ttyUser` (default `root`).
 
+## `feature.borg-home`
+
+Daily borg backup of `/home` behind `mynix.borg-home.enable` (02:30, persistent timer, keeps 7 daily, 4 weekly, 6 monthly).
+Authenticates with the host's ed25519 key; `repository`, `passwordFile` (runtime path) and optionally `remotePath` and `exclude` are options.
+
 ## `feature.cloud-init`
 
 srvos cloud-init mixin.

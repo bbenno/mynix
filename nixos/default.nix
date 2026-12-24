@@ -8,6 +8,7 @@ rec {
   feature.auto-optimise = ./features/auto-optimise.nix;
   feature.auto-upgrade = ./features/auto-upgrade.nix;
   feature.autologin = ./features/autologin.nix;
+  feature.borg-home = ./features/borg-home.nix;
   feature.sops = ./features/sops.nix;
   feature.no-auth-ssh = ./features/no-auth-ssh.nix;
   feature.nginx-hardening = ./features/nginx-hardening.nix;
