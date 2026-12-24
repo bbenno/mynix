@@ -44,6 +44,11 @@ srvos cloud-init mixin.
 Its generated `10-cloud-init-*.network` units sort before NixOS' own and hide static routes or addresses of the host config.
 Hosts with static networking set `mynix.cloud-init.network = false`.
 
+## `feature.networkmanager-wireguard`
+
+`mynix.networkmanager-wireguard.profiles.<name>` declares a WireGuard tunnel as NetworkManager profile (never the default route) that connects while one of its `users` is logged in.
+Key, preshared key and address come from the dotenv `environmentFile` at runtime as `WG_<NAME>_PRIVATE_KEY`, `_PSK` and `_ADDRESS`.
+
 ## `feature.nginx-hardening`
 
 Layer-7 DoS baseline for nginx behind `mynix.nginx.hardening.enable`: rate and connection zones, slowloris timeouts, a bad user-agent map.

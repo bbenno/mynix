@@ -129,6 +129,22 @@
             };
           }
         ];
+        networkmanager-wireguard = [
+          feature.networkmanager-wireguard
+          {
+            networking.networkmanager.enable = true;
+            mynix.networkmanager-wireguard.profiles.office = {
+              environmentFile = "/run/secrets/wg-office";
+              users = [ "alice" ];
+              mtu = 1300;
+              peer = {
+                publicKey = "WatzbWOEV4N8tkMReXNIyQduDL8NI5mASdpnld9uNAk=";
+                endpoint = "vpn.example.org:51820";
+                allowedIps = [ "10.0.0.0/24" ];
+              };
+            };
+          }
+        ];
         features = builtins.attrValues (builtins.removeAttrs feature [ "systemd-boot" ]) ++ [
           { mynix.no-auth-ssh.acknowledge = true; }
         ];
