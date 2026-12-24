@@ -2,6 +2,10 @@
 
 One self-contained behaviour each. Most are inert until their option is set.
 
+## `feature.always-on`
+
+Disables suspend, hibernate and hybrid sleep and enables Wake-on-LAN (magic packet) on NetworkManager's wired connections.
+
 ## `feature.audited`
 
 auditd with the audit subsystem enabled.
