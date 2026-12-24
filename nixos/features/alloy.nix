@@ -14,8 +14,17 @@ let
     lokiUrl = cfg.loki.url;
     lokiUser = cfg.loki.user;
   };
+  exporter =
+    name: e:
+    pkgs.replaceVars "${dir}/exporter.alloy" {
+      inherit name;
+      port = toString e.port;
+      inherit (e) interval;
+    };
   configFile = pkgs.runCommand "config.alloy" { } ''
-    cat ${base} ${lib.concatMapStringsSep " " (s: "${dir}/${s}.alloy") cfg.snippets} > $out
+    cat ${base} ${
+      lib.concatMapStringsSep " " (s: "${dir}/${s}.alloy") cfg.snippets
+    } ${lib.concatStringsSep " " (lib.mapAttrsToList exporter cfg.exporters)} > $out
   '';
 in
 {
@@ -33,6 +42,25 @@ in
         "linux-logs"
       ];
       description = "Names of the `nixos/share/alloy` snippets appended to the base config.";
+    };
+    exporters = lib.mkOption {
+      default = { };
+      description = "Prometheus exporters on localhost to scrape, by name (also the job suffix).";
+      type = lib.types.attrsOf (
+        lib.types.submodule {
+          options = {
+            port = lib.mkOption {
+              type = lib.types.port;
+              description = "Exporter port on localhost.";
+            };
+            interval = lib.mkOption {
+              type = lib.types.str;
+              default = "60s";
+              description = "Scrape interval.";
+            };
+          };
+        }
+      );
     };
     prometheus = {
       url = lib.mkOption {
