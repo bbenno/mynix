@@ -11,6 +11,7 @@ rec {
   feature.alloy = ./features/alloy.nix;
   feature.user-files = ./features/user-files.nix;
   feature.yubikey-login = ./features/yubikey-login.nix;
+  feature.office-fonts = ./features/office-fonts.nix;
   feature.sops = ./features/sops.nix;
   feature.no-auth-ssh = ./features/no-auth-ssh.nix;
   feature.nginx-hardening = ./features/nginx-hardening.nix;
