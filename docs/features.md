@@ -77,3 +77,8 @@ srvos systemd-boot mixin.
 `mynix.userFiles."<path relative to home>" = <source>` copies the source once into the home of every normal user, writable and owned by them.
 Uses user `systemd-tmpfiles` rules, so it runs at login and never overwrites later changes.
 
+## `feature.yubikey-login`
+
+U2F as a `sufficient` PAM factor for `login`, `lightdm` and `sudo`, with touch prompt; pcscd and the YubiKey udev rules.
+Users register keys with `pamu2fcfg` (`~/.config/Yubico/u2f_keys`).
+
