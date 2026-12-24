@@ -8,6 +8,7 @@ rec {
   feature.auto-optimise = ./features/auto-optimise.nix;
   feature.auto-upgrade = ./features/auto-upgrade.nix;
   feature.autologin = ./features/autologin.nix;
+  feature.networkmanager-wireguard = ./features/networkmanager-wireguard.nix;
   feature.alloy = ./features/alloy.nix;
   feature.user-files = ./features/user-files.nix;
   feature.yubikey-login = ./features/yubikey-login.nix;
