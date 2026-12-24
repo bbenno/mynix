@@ -7,6 +7,7 @@ One self-contained behaviour each. Most are inert until their option is set.
 Grafana Alloy behind `mynix.alloy.enable`: base config with the Grafana Cloud endpoints plus the chosen [snippets](alloy.md).
 Prometheus exporters on localhost are scraped via `mynix.alloy.exporters.<name>.{port,interval}`.
 The API key comes from `mynix.alloy.environmentFile` at runtime, for example a sops secret path.
+Host-specific components go into `mynix.alloy.extraConfig`, appended verbatim.
 
 ## `feature.always-on`
 

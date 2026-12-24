@@ -107,6 +107,9 @@
               enable = true;
               environmentFile = "/run/secrets/alloy";
               exporters.ping_exporter.port = 9427;
+              extraConfig = ''
+                prometheus.exporter.unix "extra" { }
+              '';
               prometheus = {
                 url = "http://localhost:9090/api/prom/push";
                 user = "u";

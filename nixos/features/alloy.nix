@@ -21,10 +21,11 @@ let
       port = toString e.port;
       inherit (e) interval;
     };
+  extra = pkgs.writeText "extra.alloy" cfg.extraConfig;
   configFile = pkgs.runCommand "config.alloy" { } ''
     cat ${base} ${
       lib.concatMapStringsSep " " (s: "${dir}/${s}.alloy") cfg.snippets
-    } ${lib.concatStringsSep " " (lib.mapAttrsToList exporter cfg.exporters)} > $out
+    } ${lib.concatStringsSep " " (lib.mapAttrsToList exporter cfg.exporters)} ${extra} > $out
   '';
 in
 {
@@ -61,6 +62,11 @@ in
           };
         }
       );
+    };
+    extraConfig = lib.mkOption {
+      type = lib.types.lines;
+      default = "";
+      description = "Alloy config appended verbatim, for components the options above do not cover.";
     };
     prometheus = {
       url = lib.mkOption {
