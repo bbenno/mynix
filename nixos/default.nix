@@ -14,6 +14,7 @@ rec {
   feature.yubikey-login = ./features/yubikey-login.nix;
   feature.office-fonts = ./features/office-fonts.nix;
   feature.always-on = ./features/always-on.nix;
+  feature.wake-on-lan = ./features/wake-on-lan.nix;
   feature.borg-home = ./features/borg-home.nix;
   feature.sops = ./features/sops.nix;
   feature.no-auth-ssh = ./features/no-auth-ssh.nix;

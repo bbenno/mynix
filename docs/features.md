@@ -10,7 +10,7 @@ The API key comes from `mynix.alloy.environmentFile` at runtime, for example a s
 
 ## `feature.always-on`
 
-Disables suspend, hibernate and hybrid sleep and enables Wake-on-LAN (magic packet) on NetworkManager's wired connections.
+Disables suspend, hibernate and hybrid sleep.
 
 ## `feature.audited`
 
@@ -95,6 +95,10 @@ srvos systemd-boot mixin.
 
 `mynix.userFiles."<path relative to home>" = <source>` copies the source once into the home of every normal user, writable and owned by them.
 Uses user `systemd-tmpfiles` rules, so it runs at login and never overwrites later changes.
+
+## `feature.wake-on-lan`
+
+Wake-on-LAN (magic packet) on NetworkManager's wired connections, as `mkDefault`. The firmware has to allow it too.
 
 ## `feature.yubikey-login`
 
