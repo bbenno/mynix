@@ -7,6 +7,10 @@ One self-contained behaviour each. Most are inert until their option is set.
 Grafana Alloy behind `mynix.alloy.enable`: base config with the Grafana Cloud endpoints plus the chosen [snippets](alloy.md).
 The API key comes from `mynix.alloy.environmentFile` at runtime, for example a sops secret path.
 
+## `feature.always-on`
+
+Disables suspend, hibernate and hybrid sleep and enables Wake-on-LAN (magic packet) on NetworkManager's wired connections.
+
 ## `feature.audited`
 
 auditd with the audit subsystem enabled.
