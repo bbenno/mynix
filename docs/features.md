@@ -66,3 +66,9 @@ Evaluation fails unless `mynix.no-auth-ssh.acknowledge = true`, and a warning st
 ## `feature.systemd-boot`
 
 srvos systemd-boot mixin.
+
+## `feature.yubikey-login`
+
+U2F as a `sufficient` PAM factor for `login`, `lightdm` and `sudo`, with touch prompt; pcscd and the YubiKey udev rules.
+Users register keys with `pamu2fcfg` (`~/.config/Yubico/u2f_keys`).
+
