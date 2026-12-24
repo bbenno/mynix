@@ -27,6 +27,8 @@ declare "filelogs_module" {
     path_targets = [{
       __address__ = "localhost",
       __path__    = "/var/log/{syslog,messages,*.log}",
+      // plymouth writes boot.log as root:root 0600; the journal has it
+      __path_exclude__ = "/var/log/boot.log",
     }]
   }
 
