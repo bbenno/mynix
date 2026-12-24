@@ -2,6 +2,11 @@
 
 One self-contained behaviour each. Most are inert until their option is set.
 
+## `feature.alloy`
+
+Grafana Alloy behind `mynix.alloy.enable`: base config with the Grafana Cloud endpoints plus the chosen [snippets](alloy.md).
+The API key comes from `mynix.alloy.environmentFile` at runtime, for example a sops secret path.
+
 ## `feature.audited`
 
 auditd with the audit subsystem enabled.
