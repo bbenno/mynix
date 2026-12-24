@@ -100,6 +100,23 @@
             };
           }
         ];
+        alloy = [
+          feature.alloy
+          {
+            mynix.alloy = {
+              enable = true;
+              environmentFile = "/run/secrets/alloy";
+              prometheus = {
+                url = "http://localhost:9090/api/prom/push";
+                user = "u";
+              };
+              loki = {
+                url = "http://localhost:3100/loki/api/v1/push";
+                user = "u";
+              };
+            };
+          }
+        ];
         features = builtins.attrValues (builtins.removeAttrs feature [ "systemd-boot" ]) ++ [
           { mynix.no-auth-ssh.acknowledge = true; }
         ];
