@@ -43,6 +43,19 @@ rec {
       ./install/bios-only.nix
     ];
   };
+  install.disko-gpt-limine = {
+    imports = [
+      install.disko-gpt
+      ./install/limine.nix
+    ];
+  };
+  install.hetzner-cloud-limine = {
+    imports = [
+      install.hetzner-cloud
+      ./install/hetzner-cloud-esp.nix
+      ./install/limine.nix
+    ];
+  };
 
   role.router = ./roles/router.nix;
   role.server = {
