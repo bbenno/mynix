@@ -181,6 +181,7 @@
               };
             pkgs.writeText "check-motd-services" (builtins.toJSON s);
           # All snippets together must form a valid Alloy config.
+          user-files = pkgs.testers.runNixOSTest ./tests/user-files.nix;
           alloy =
             let
               dir = ./nixos/share/alloy;

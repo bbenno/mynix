@@ -66,3 +66,9 @@ Evaluation fails unless `mynix.no-auth-ssh.acknowledge = true`, and a warning st
 ## `feature.systemd-boot`
 
 srvos systemd-boot mixin.
+
+## `feature.user-files`
+
+`mynix.userFiles."<path relative to home>" = <source>` copies the source once into the home of every normal user, writable and owned by them.
+Uses user `systemd-tmpfiles` rules, so it runs at login and never overwrites later changes.
+
