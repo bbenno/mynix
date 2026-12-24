@@ -40,6 +40,10 @@ limit_conn mynix_perip_conn 50;
 if ($mynix_bad_ua) { return 444; }
 ```
 
+## `feature.office-fonts`
+
+Liberation, Carlito and Caladea (metric-compatible with Arial, Times New Roman, Courier New, Calibri, Cambria) and Liberation as default sans, serif and monospace.
+
 ## `feature.php-mail`
 
 PHP `mail()` through msmtp to a loopback-only postfix.
