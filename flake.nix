@@ -117,6 +117,17 @@
             };
           }
         ];
+        borg-home = [
+          feature.borg-home
+          {
+            mynix.borg-home = {
+              enable = true;
+              repository = "ssh://u1@u1.example.org:23/./host";
+              passwordFile = "/run/secrets/borg";
+              remotePath = "borg-1.4";
+            };
+          }
+        ];
         features = builtins.attrValues (builtins.removeAttrs feature [ "systemd-boot" ]) ++ [
           { mynix.no-auth-ssh.acknowledge = true; }
         ];
