@@ -20,8 +20,10 @@ let
         alloy
         caddy
         fail2ban
+        discourse
         grafana
         mattermost
+        meilisearch
         mysql
         n8n
         nginx
@@ -29,7 +31,9 @@ let
         postfix
         postgresql
         prometheus
+        redis
         rustdesk-server
+        stalwart
         tailscale
         vaultwarden
         wiki-js
@@ -48,8 +52,10 @@ let
       (svc "Caddy" "caddy" caddy.enable)
       (svc "Docker" "docker" docker.enable)
       (svc "Fail2ban" "fail2ban" fail2ban.enable)
+      (svc "Discourse" "discourse" discourse.enable)
       (svc "Grafana" "grafana" grafana.enable)
       (svc "Mattermost" "mattermost" mattermost.enable)
+      (svc "Meilisearch" "meilisearch" meilisearch.enable)
       (svc "MySQL" "mysql" mysql.enable)
       (svc "N8n" "n8n" n8n.enable)
       (svc "Nginx" "nginx" nginx.enable)
@@ -60,6 +66,7 @@ let
       (svc "PostgreSQL" "postgresql" postgresql.enable)
       (svc "Storagebox Exporter" "prometheus-storagebox-exporter" prometheus.exporters.storagebox.enable)
       (svc "Rustdesk" "rustdesk-signal" rustdesk-server.enable)
+      (svc "Stalwart" "stalwart" stalwart.enable)
       (svc "Tailscale" "tailscaled" tailscale.enable)
       (svc "Vaultwarden" "vaultwarden" vaultwarden.enable)
       (svc "Wiki.js" "wiki-js" wiki-js.enable)
@@ -67,7 +74,10 @@ let
     ]
     ++ lib.mapAttrsToList (
       name: _: svc "PHP-FPM ${name}" "phpfpm-${name}" true
-    ) config.services.phpfpm.pools;
+    ) config.services.phpfpm.pools
+    ++ lib.mapAttrsToList (
+      name: s: svc "Redis ${name}" (if name == "" then "redis" else "redis-${name}") s.enable
+    ) config.services.redis.servers;
 in
 {
   options.mynix.motd.services = lib.mkOption {
