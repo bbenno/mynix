@@ -16,6 +16,7 @@ rec {
   feature.always-on = ./features/always-on.nix;
   feature.wake-on-lan = ./features/wake-on-lan.nix;
   feature.borg-home = ./features/borg-home.nix;
+  feature.borg-storagebox = ./features/borg-storagebox.nix;
   feature.sops = ./features/sops.nix;
   feature.no-auth-ssh = ./features/no-auth-ssh.nix;
   feature.nginx-hardening = ./features/nginx-hardening.nix;

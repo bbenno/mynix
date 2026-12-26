@@ -39,6 +39,12 @@ Console and display-manager autologin for `mynix.ttyUser` (default `root`).
 Daily borg backup of `/home` behind `mynix.borg-home.enable` (02:30, persistent timer, keeps 7 daily, 4 weekly, 6 monthly).
 Authenticates with the host's ed25519 key; `repository`, `passwordFile` (runtime path) and optionally `remotePath` and `exclude` are options.
 
+## `feature.borg-storagebox`
+
+Borg jobs to a Hetzner Storage Box, defined in `mynix.borg-storagebox.jobs.<repo>` (any `services.borgbackup.jobs` attributes, at least `paths`).
+Pins the Storage Box host key, keeps 7 daily, 4 weekly, 6 monthly and verifies each repository weekly (`borg check --verify-data`, Sunday 05:00).
+`account`, `passphraseFile` and `sshKeyFile` (runtime paths) are required.
+
 ## `feature.cloud-init`
 
 srvos cloud-init mixin.

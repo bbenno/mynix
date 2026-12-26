@@ -132,6 +132,18 @@
             };
           }
         ];
+        borg-storagebox = [
+          feature.borg-storagebox
+          {
+            mynix.borg-storagebox = {
+              account = "u1-sub1";
+              archiveBaseName = "host";
+              passphraseFile = "/run/secrets/borg-passphrase";
+              sshKeyFile = "/run/secrets/borg-ssh-key";
+              jobs.data.paths = [ "/var/lib" ];
+            };
+          }
+        ];
         networkmanager-wireguard = [
           feature.networkmanager-wireguard
           {
