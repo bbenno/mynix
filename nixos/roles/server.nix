@@ -62,6 +62,7 @@ let
       (svc "Paperless" "paperless-web" paperless.enable)
       (svc "Tika" "tika" paperless.enable)
       (svc "Podman" "podman" podman.enable)
+      (svc "Prometheus" "prometheus" prometheus.enable)
       (svc "Postfix" "postfix" postfix.enable)
       (svc "PostgreSQL" "postgresql" postgresql.enable)
       (svc "Storagebox Exporter" "prometheus-storagebox-exporter" prometheus.exporters.storagebox.enable)
@@ -77,7 +78,12 @@ let
     ) config.services.phpfpm.pools
     ++ lib.mapAttrsToList (
       name: s: svc "Redis ${name}" (if name == "" then "redis" else "redis-${name}") s.enable
-    ) config.services.redis.servers;
+    ) config.services.redis.servers
+    ++ lib.optionals (!config.networking.wireguard.useNetworkd) (
+      lib.mapAttrsToList (
+        name: _: svc "WireGuard ${name}" "wireguard-${name}" true
+      ) config.networking.wireguard.interfaces
+    );
 in
 {
   options.mynix.motd.services = lib.mkOption {
