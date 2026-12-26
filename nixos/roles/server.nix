@@ -117,6 +117,11 @@ in
       };
     };
 
+    # keep the database from being the OOM killer's first pick
+    systemd.services.mysql.serviceConfig.OOMScoreAdjust = lib.mkIf config.services.mysql.enable (
+      lib.mkDefault (-500)
+    );
+
     boot.tmp.useTmpfs = lib.mkDefault true;
 
     # srvos/systemd cap the journal at 10% of the disk (max 4G)
